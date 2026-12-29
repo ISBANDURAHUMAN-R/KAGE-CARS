@@ -1,35 +1,246 @@
-# KAGE CARS
+<h1 align="center">◈ KAGE CARS — Anime-Inspired Arcade Racing</h1>
 
-A browser racing game for keyboard and touch. Open index.html directly in a current browser, or serve this folder with any static HTTP server. No build, backend or package install is needed.
+<p align="center">
+  <img src="coast.png" alt="KAGE CARS Banner" width="100%">
+</p>
 
-## Play
+<p align="center">
+  <b>CHASE THE HORIZON. MASTER THE ROAD.</b>
+</p>
 
-Choose a route using the location at the bottom of the menu. Palm Bay is the easiest course. Use Garage to change the car's paint. Start Race begins a countdown. Beat all three sectors before time runs out.
+<p align="center">
+  <a href="https://isbandurahuman-r.github.io/KAGE-CARS/">
+    <img src="https://img.shields.io/badge/PLAY-LIVE_GAME-DC143C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Play KAGE CARS">
+  </a>
+</p>
 
-- Use A and D or the left and right arrows to steer. Brake with S or the down arrow.
-- Hold Space for nitro. Pass vehicles to refill it. Close passes earn twice as much. Collisions cost 1.5 seconds plus speed.
-- Acceleration is automatic by default. With Auto-accelerate off, hold W or the up arrow to accelerate.
-- Press P or Escape to pause. Touch players can use the on-screen controls.
-- Each best time and your settings are stored locally by your browser where available.
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
+  <img src="https://img.shields.io/badge/HTML5-Canvas-E34F26?style=flat-square&logo=html5&logoColor=white">
+  <img src="https://img.shields.io/badge/CSS3-Styling-1572B6?style=flat-square&logo=css3&logoColor=white">
+  <img src="https://img.shields.io/badge/Web_Audio-API-DC143C?style=flat-square">
+  <img src="https://img.shields.io/badge/Physics-120_Hz-black?style=flat-square">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-success?style=flat-square">
+</p>
 
-## Source
+---
 
-The game uses built-in browser APIs for Canvas 2D rendering, pointer input, Web Audio effects and local storage. Physics runs at 120 simulation steps per second. engine.js manages traffic, tracks and movement. scenery.js draws the projection and roadside objects. car.js handles car geometry and paint. fx.js creates the sound effects. game.js connects the menus, input and game loop.
+## ✴︎ About
 
-The locally bundled Latin webfonts come from @fontsource/barlow and @fontsource/barlow-condensed, both version 6.0.1 at build time. See LICENSE for the SIL Open Font License.
+**KAGE CARS** is a browser-based arcade racing game inspired by classic street racing, Japanese automotive culture, and cinematic anime aesthetics.
 
-## Artwork
+Built entirely with vanilla JavaScript, HTML5 Canvas, CSS3, and native browser APIs, the game delivers a pseudo-3D racing experience featuring coastal highways, dynamic traffic, nitro acceleration, customizable vehicles, and time-based racing challenges.
 
-Both images were created with the built-in image generation tool. The prompts are reproduced below.
+Race against the clock, navigate traffic, master high-speed overtakes, and conquer every sector before time runs out.
 
-### coast.png
+Play directly in your browser without installing a desktop game or additional dependencies.
 
-Use case: stylized-concept. Create ONE stunning widescreen full-bleed 16:9 landscape key art illustration (2048x1152) for an original premium coastal arcade racing video game. Absolutely NO lettering, NO graphics, NO typography, NO UI, NO LOGOS, just immersive artwork. 
-Art direction: gorgeous hand-painted high-end Japanese anime street-racing poster meets modern graphic cel-shaded automotive concept art. Very intentional bold angular shapes and crisp controlled dark ink contour lines, painterly sunset clouds, insanely detailed car, reflections, very sharp high contrast saturated screen-print colors. Evoke a balmy California summer at sunset. Dark indigo and violet ink shadows, electrifying coral red, tangerine and warm peach gold, beautiful gradient to deep purplish blue upper sky. Not a photo.
-Composition is crucial. The HERO is a single large bright glossy candy vermilion RED low-slung 90s Japanese widebody street racing coupe, original design, seen in dramatic three-quarter REAR view (rear faces us and to the right, nose points away to the LEFT towards the central vanishing point) in the RIGHT HALF of frame. Huge wide stance, beautifully detailed polished deep-dish dark alloy wheels, racing tires, black raised racing wing, iconic FOUR GLOWING ROUND RED TAILLIGHTS (two per side), subtle aero kit, black intake and exhaust, dark blank rear license plate, no brand, orange and pink sunlight reflecting across the panels and tinted glass. Very low tracking camera right behind the car almost on asphalt. The car takes up x=43% through x=96% of the total image width, its roof at 43% down and wheels at around 81% down, NO cropping. Fast motion on the road, crisp hero car. 
-Long sweeping seafront highway in perspective, hurtling towards a beautiful huge low pale yellow sun disk glowing in the luminous orange sky just ABOVE THE CAR near 65% across and 34% down. Wind-swept silhouetted tall California PALM trees framing the highway on far right and dark left, beautiful layered coastal headland, distant city skyline in purple haze, distant shimmering Pacific Ocean beyond low guardrail, a few streetlamps. Dramatic glowing stylized clouds, exquisite atmosphere. Strong perspective streaks of road paint, orange-pink light trails and very dark purple asphalt leading to lower edges. No other vehicles. 
-Keep leftmost 40% of image MUCH DARKER, visually quiet and low contrast, in deep midnight navy and plum shadow with silhouetted palms / mountains and shaded road, for a separate title overlay which I will add later. Place the interest, light, and detail on the right. Make one cohesive scene flowing edge-to-edge, no panels, no collage, no frame, no black bars, NO TEXT.
+## ❖ Key Features
 
-### horizon.png
+- **Pseudo-3D Racing Environment:** Perspective-based racing rendered using HTML5 Canvas.
+- **Custom Racing Engine:** Vehicle movement and physics operating at 120 simulation steps per second.
+- **Multiple Racing Routes:** Select different racing environments and challenges.
+- **Dynamic Traffic:** Navigate traffic and perform high-speed overtakes.
+- **Nitro Boost:** Activate additional acceleration and replenish nitro through overtaking.
+- **Near-Miss Rewards:** Close passes provide double nitro rewards.
+- **Vehicle Customization:** Personalize your vehicle's paint through the garage.
+- **Time-Based Racing:** Complete three racing sectors before the countdown expires.
+- **Collision System:** Vehicle collisions reduce speed and apply time penalties.
+- **Automatic Acceleration:** Switch between automatic and manual acceleration.
+- **Procedural Audio:** Racing sound effects generated using the Web Audio API.
+- **Mobile Touch Controls:** On-screen controls for touchscreen devices.
+- **Persistent Progress:** Best race times and preferences saved using browser local storage.
+- **Cinematic Artwork:** Anime-inspired coastal scenery and sunset environments.
+- **Zero Dependencies:** No external game engine, framework, or backend required.
 
-Use case: stylized-concept. Wide panoramic 2.7:1 image. Create a BACKGROUND SKY panorama as a scenic layer for a premium Japanese anime arcade racing game. Just spectacular sky and distant coastline, no foreground. High-end stylized illustration with intentional crisp angular shapes, controlled painterly anime sunset clouds, cel shaded, saturated luminous color. A single beautiful perfectly round pale yellow sun disk, center at 53% across and 67% down, radius 17% of the image height, surrounded by peach-golden glow. Deep violet blue upper sky with sweeping dramatic clouds catching luminous pink red and coral highlights, gradient to brilliant tangerine-orange and glowing gold at the horizon. Along the bottom 20% of the frame: atmospheric California Pacific seacoast, layered distant coastal mountains in warm purple haze on the left tapering down toward the center, beautiful distant detailed downtown city towers clustered on the RIGHT with peach lights in the blue shadows. A thin strip of shimmering reflective sea with sun-gold highlights across the bottom edge of the picture. Horizon near y=91%. High contrast and exceptional clean art direction. No roads, NO foreground objects, no vehicles, no nearby buildings, no land in foreground, NO palm trees, no people, no lettering, no black bars, no text, no typography, no UI. Edge-to-edge panoramic landscape.
+## ⌘ Project Structure
+
+```text
+KAGE-CARS/
+│
+├── index.html          # Main game interface
+├── styles.css          # Styling and responsive layout
+├── game.js             # Game loop, input and menus
+├── engine.js           # Racing physics and traffic
+├── car.js              # Vehicle geometry and paint
+├── scenery.js          # Road projection and scenery
+├── fx.js               # Procedural sound effects
+│
+├── coast.png           # Main racing artwork
+├── horizon.png         # Panoramic background
+├── *.woff2             # Locally bundled webfonts
+│
+├── scripts/            # Supporting scripts
+├── dist/               # Distribution files
+├── LICENSE             # License information
+└── README.md           # Project documentation
+```
+
+## ➴ System Architecture
+
+```mermaid
+flowchart TD
+    A["Player Input"] --> B["Input Controller"]
+
+    K["Keyboard Controls"] --> B
+    T["Mobile Touch Controls"] --> B
+
+    B --> C["Game Controller"]
+
+    C --> D["Racing Engine"]
+    C --> E["Menu and Garage"]
+    C --> F["Audio Engine"]
+
+    subgraph Physics["120 Hz Physics Engine"]
+        D --> G["Vehicle Movement"]
+        D --> H["Traffic Simulation"]
+        D --> I["Collision Detection"]
+        D --> J["Nitro Management"]
+
+        G --> L["Game State"]
+        H --> L
+        I --> L
+        J --> L
+    end
+
+    subgraph Rendering["Canvas 2D Rendering"]
+        L --> M["Road Projection"]
+        L --> N["Vehicle Rendering"]
+        L --> O["Scenery Rendering"]
+
+        M --> P["Canvas Renderer"]
+        N --> P
+        O --> P
+    end
+
+    L --> Q["Racing HUD"]
+    L --> R["Race Timer"]
+    L --> S["Sector Progress"]
+
+    F --> U["Web Audio API"]
+
+    E --> V["Local Storage"]
+    L --> V
+
+    P --> W["Browser Display"]
+    Q --> W
+    R --> W
+    S --> W
+```
+
+## ❖ Controls
+
+### Desktop Keyboard
+
+| **Key** | **Function** |
+| :--- | :--- |
+| `W` / `↑` | Accelerate manually |
+| `S` / `↓` | Brake |
+| `A` / `←` | Steer left |
+| `D` / `→` | Steer right |
+| `SPACE` | Activate nitro boost |
+| `P` / `ESC` | Pause game |
+
+### Mobile Touch Controls
+
+- **Steering:** Use the on-screen directional controls.
+- **Acceleration:** Automatic or manual acceleration.
+- **Brake:** Reduce vehicle speed.
+- **Nitro:** Activate high-speed acceleration.
+
+## ⟐ Gameplay Mechanics
+
+| **Mechanic** | **Description** |
+| :--- | :--- |
+| Race Sectors | Complete three sectors before time expires. |
+| Nitro Boost | Increase vehicle acceleration. |
+| Overtaking | Replenish nitro by passing traffic. |
+| Near Miss | Earn double nitro through close overtakes. |
+| Collision | Lose speed and receive a 1.5-second time penalty. |
+| Garage | Customize vehicle paint. |
+| Best Times | Save personal race records locally. |
+| Auto-Acceleration | Enable or disable automatic acceleration. |
+
+## ⬢ Technologies Used
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Rendering Engine:** HTML5 Canvas 2D
+- **Physics Engine:** Custom 120 Hz simulation
+- **Audio Engine:** Web Audio API
+- **Storage:** Browser Local Storage
+- **Input:** Keyboard and Pointer Events
+- **Typography:** Barlow and Barlow Condensed
+- **Distribution:** Static browser application
+- **External Dependencies:** None required at runtime
+
+## ⟡ Requirements
+
+- Modern web browser with HTML5 Canvas support.
+- JavaScript enabled.
+- Keyboard or touchscreen device.
+- Internet connection when accessing the hosted version.
+
+No Node.js, npm, database, backend server, or external game engine is required.
+
+## ▲ Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/ISBANDURAHUMAN-R/KAGE-CARS.git
+cd KAGE-CARS
+```
+
+### Run Directly
+
+Open `index.html` using your preferred web browser.
+
+### Run Using a Local Server
+
+If Python is installed:
+
+```bash
+python -m http.server 8000
+```
+
+Open the following URL:
+
+```text
+http://localhost:8000
+```
+
+### Production Deployment
+
+KAGE CARS is a static web application that can be hosted using GitHub Pages or any compatible static hosting platform.
+
+No compilation or package installation is required.
+
+## ◇ Artwork & Visual Design
+
+<p align="center">
+  <img src="horizon.png" alt="KAGE CARS Coastal Horizon" width="100%">
+</p>
+
+The visual identity combines Japanese anime-inspired automotive artwork, coastal landscapes, cinematic sunset lighting, and classic arcade racing aesthetics.
+
+The background artwork was created using AI image generation. Vehicle rendering, road projection, traffic, and gameplay are handled by the custom JavaScript engine.
+
+## ⊕ License
+
+Refer to the [LICENSE](LICENSE) file for applicable licensing information, including the SIL Open Font License for bundled typography.
+
+## ※ Developer
+
+**Created, Developed & Owned by Isbandu Rahuman R**
+
+GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+
+---
+
+<p align="center">
+  KAGE CARS is an independently developed browser racing game combining classic arcade mechanics, custom racing physics, and cinematic anime-inspired automotive aesthetics.
+</p>
+
+<p align="center">
+  <b>CHASE THE HORIZON. MASTER THE ROAD.</b>
+</p>
