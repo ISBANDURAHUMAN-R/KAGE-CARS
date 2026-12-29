@@ -1,4 +1,4 @@
-// Coast Rush • Procedural driving effects. The graph is unlocked by a user gesture.
+// KAGE CARS • Procedural driving effects. The graph is unlocked by a user gesture.
 (() => {
   'use strict';
   let audio, output, drive, noise, motor, exhaust, intake, wind, turbo, rubber, hiss;

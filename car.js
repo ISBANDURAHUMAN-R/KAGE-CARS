@@ -1,4 +1,4 @@
-/* Coast Rush — rear chase view. Local coordinates are in an 800 × 416 box. */
+/* KAGE CARS — rear chase view. Local coordinates are in an 800 × 416 box. */
 (() => {
   'use strict';
   const paths = new Map();
@@ -23,7 +23,7 @@
   }
 
   window.drawCar = function drawCar(ctx, cx, bottomY, width, color = '#f03229',
-                                    steering = 0, braking = false, boosting = false, traffic = false) {
+                                    steering = 0, braking = false, boosting = false, traffic = false, plate = 'KAGE') {
     if (width <= 0) return;
     const c = enamel(color);
     const turn = Math.max(-1, Math.min(1, steering));
@@ -170,11 +170,13 @@
     fill('M-112 276 H112 L101 329 L82 344 H-82 L-101 329Z', c.dark);
     fill('M-88 281 H88 L82 334 H-82Z', '#090b15', '#86708a', 3);
     if (!traffic) {
-      ctx.font = 'italic 900 40px Arial, sans-serif';
+      const label = (String(plate ?? '').trim().toUpperCase() || 'KAGE').slice(0, 8);
+      const size = label.length <= 4 ? 40 : label.length <= 6 ? 32 : 26;
+      ctx.font = 'italic 900 ' + size + 'px Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#fff2ce';
-      ctx.fillText('RUSH', 0, 311);
+      ctx.fillText(label, 0, 311, 146);
       pair(() => oval(72, 291, 3, 3, '#b198a4'));
     } else {
       fill('M-59 296 H59 V318 H-59Z', '#b4a6b2');

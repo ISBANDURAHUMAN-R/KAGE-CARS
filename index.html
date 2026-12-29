@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e22">
+<title>KAGE CARS · Arcade Racing</title>
+<meta name="description" content="A sunset sprint down the Pacific coast. Choose a paint finish, dodge traffic and hit every checkpoint before time runs out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23100e22'/%3E%3Cpath fill='%23ffdc19' d='M12 10h6l-8 20H4zm9 0h6l-8 20h-6zm9 0h6l-8 20h-6z'/%3E%3C/svg%3E">
+<link rel="preload" href="coast.png" as="image" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path d="M16 8.5Q19 12 16 15.5M19.5 5Q25 12 19.5 19"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></symbol>
+ <symbol id="small" viewBox="0 0 24 24"><path d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/></symbol>
+ <symbol id="gear" viewBox="0 0 24 24"><path d="M10 2h4l.8 2.7 2.1 1.2 2.7-.5 2 3.4-1.9 2.1v2.2l1.9 2.1-2 3.4-2.7-.5-2.1 1.2L14 22h-4l-.8-2.7-2.1-1.2-2.7.5-2-3.4 1.9-2.1v-2.2L2.4 8.8l2-3.4 2.7.5 2.1-1.2Z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+ <symbol id="flag" viewBox="0 0 26 24"><g transform="translate(5.5 2) skewX(-12)"><path d="M0 20V0H18V12H0" stroke-width="2.3" stroke-linejoin="miter"/><path fill="currentColor" stroke="none" d="M0 0h4.5v4H0zm9 0h4.5v4H9zM4.5 4H9v4H4.5zm9 0H18v4h-4.5zM0 8h4.5v4H0zm9 0h4.5v4H9z"/></g></symbol>
+ <symbol id="car" viewBox="0 0 24 24"><path d="M4.5 10.5l1.6-5Q6.4 4.5 8 4.5h8q1.6 0 1.9 1l1.6 5 2.2 2.6v5H2.3v-5zM4.5 10.5h15M5.6 14.4h2.2m8.4 0h2.2M4.4 18v2M19.6 18v2M2 9h2m16 0h2"/></symbol>
+ <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 5.5h10q4 0 4.6 5l.9 5.7c.5 3.5-2.6 4.2-4.8 1.8l-2.2-2.5h-7L6.3 18c-2.2 2.4-5.3 1.7-4.8-1.8l.9-5.7q.6-5 4.6-5Z"/><path d="M5 10.6h4M7 8.6v4m8-1.1h.1m2.6-2h.1" stroke-width="2.2"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M6.4 3h11.2v5.8c0 8.4-11.2 8.4-11.2 0zM6 5H2c0 5 1.8 7.2 5.3 7.2M18 5h4c0 5-1.8 7.2-5.3 7.2M12 15v4m-4 2h8m-6-1h4"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M4.5 10a7.5 7.5 0 1 1 15 0C19.5 15 12 22 12 22S4.5 15 4.5 10Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-13h-8Z" fill="currentColor"/></symbol>
+ <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M3 10h5q3 1 4 1t4-1h5M3 13q7 0 7 8m4 0q0-8 7-8"/></symbol>
+</svg>
+<main id="menu">
+  <img id="cover" src="coast.png" alt="" fetchpriority="high">
+  <header>
+    <div class="brand"><span class="slashes"></span>KAGE<span>CARS</span></div>
+    <nav aria-label="Game options">
+      <button class="round" id="soundBtn" aria-label="Mute sound" title="Mute sound"><svg><use href="#sound"/></svg></button>
+      <button class="round" data-open="settings" aria-label="Settings" title="Settings"><svg><use href="#gear"/></svg></button>
+      <button class="round" id="wideBtn" aria-label="Full screen" title="Full screen"><svg><use href="#full"/></svg></button>
+    </nav>
+  </header>
+  <section class="launch">
+    <h1 aria-label="KAGE CARS">
+    <svg class="logo" viewBox="0 0 526 234" aria-hidden="true">
+      <defs>
+       <linearGradient id="sunmetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff33a"/><stop offset=".96" stop-color="#ffc409"/></linearGradient>
+       <path id="S" d="M21 0H97V23H33L30 26V38H80L95 51V84L77 100H0V76H62L65 73V61H16L0 47V17Z"/>
+      </defs>
+      <g transform="translate(68 3) skewX(-16)" fill-rule="evenodd">
+       <g fill="#fcfcff" transform="scale(1.105 1.05)">
+        <path d="M0 0H31V37H44L69 0H105L69 48L104 100H67L44 62H31V100H0Z"/>
+        <path transform="translate(107)" d="M0 100L18 0H97V100H66V80H34L31 100ZM41 25L37 57H66V25Z"/>
+        <path transform="translate(211)" d="M20 0H104V24H35L31 28V76H74V61H52V39H104V83L85 100H0V17Z"/>
+        <path transform="translate(322)" d="M0 0H92V24H31V38H82V60H31V76H92V100H0Z"/>
+       </g>
+       <g transform="translate(1 113) scale(1.17 1.17)" fill="url(#sunmetal)">
+        <path d="M20 0H96V25H35L31 29V75H96L91 100H0V18Z"/>
+        <path transform="translate(97)" d="M0 100L18 0H97V100H66V80H34L31 100ZM41 25L37 57H66V25Z"/>
+        <path transform="translate(201)" d="M0 0H87L104 15V50L84 65L105 100H67L48 66H32V100H0ZM32 24V44H68L72 41V24Z"/>
+        <use href="#S" x="312"/>
+       </g>
+      </g>
+    </svg>
+    </h1>
+    <div class="menuButtons">
+      <button class="bar yellow mainPlay" data-do="race"><span><svg><use href="#flag"/></svg>Start Race</span></button>
+      <div class="secondary">
+        <button class="bar" data-open="garage"><span><svg><use href="#car"/></svg>Garage</span></button>
+        <button class="bar" data-open="controls"><span><svg><use href="#gamepad"/></svg>How to play</span></button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="record"><svg><use href="#cup"/></svg><div><small>Best time</small><strong id="record">--:--.--</strong></div></div>
+    <button class="location" data-open="tracks" aria-label="Select track">
+     <svg><use href="#pin"/></svg><span id="course">Sunset Highway</span><i></i><b id="length">4.2 KM</b><span class="switchIcon" aria-hidden="true"><span></span></span>
+    </button>
+  </footer>
+</main>
+<div id="race" hidden>
+  <canvas id="world" aria-label="KAGE CARS racing game"></canvas>
+  <div id="hud">
+    <div class="timing"><small>Time left</small><strong id="left">35.0</strong></div>
+    <div class="progress"><div><span id="travel">0.00 km</span><span id="checkpoint">Sector 1 / 3</span></div><div class="meter"><i id="path"></i><u></u><u></u></div></div>
+    <button class="round" id="pauseBtn" aria-label="Pause race" title="Pause (Esc)"><svg><use href="#pause"/></svg></button>
+    <div id="message" aria-live="polite"></div>
+    <div id="banner"></div>
+    <div id="velocity"><strong>0</strong><small>km/h</small></div>
+    <div class="boost"><div><svg><use href="#bolt"/></svg>Nitro <kbd>Space</kbd></div><div class="meter"><i id="fuel"></i></div></div>
+    <div id="touch">
+      <div><button data-key="left" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button data-key="right" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      <div><button data-key="brake">Brake</button><button data-key="gas">Gas</button><button data-key="boost" aria-label="Nitro"><svg><use href="#bolt"/></svg></button></div>
+    </div>
+    <div id="hint"></div>
+  </div>
+</div>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="frame">
+    <button class="round" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <span class="slashes"></span>
+    <h2 id="panelTitle"></h2>
+    <div id="contents"></div>
+  </div>
+</dialog>
+<img hidden src="horizon.png" alt="" id="sky">
+<script src="fx.js"></script>
+<script src="car.js"></script>
+<script src="engine.js"></script>
+<script src="scenery.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
