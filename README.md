@@ -1,7 +1,9 @@
 <h1 align="center">◈ KAGE CARS — Anime-Inspired Arcade Racing</h1>
 
 <p align="center">
-  <img src="coast.png" alt="KAGE CARS Banner" width="100%">
+
+
+  <img src="https://github.com/user-attachments/assets/35a5934e-a8e4-4395-b59e-fc17f1643b2b" alt="KAGE CARS Banner" width="100%">
 </p>
 
 <p align="center">
